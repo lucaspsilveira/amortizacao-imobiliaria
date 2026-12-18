@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de amortização imobiliária</title>
+    <meta name="description" content="Simule financiamentos imobiliários em SAC e Price com TR ou IPCA, programe amortizações extras, compare a economia e baixe o resultado em PDF." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <script>
+      // Antes da primeira pintura, para o tema não piscar.
+      try {
+        var t = localStorage.getItem('simulador-amortizacao:tema');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo" onclick="event.preventDefault(); document.getElementById('conteudo').focus()">Ir para o conteúdo</a>
+    <header class="topo">
+      <div class="topo-dentro">
+        <a class="marca-site" href="#/">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 27V7h6v20zM11 27V12h6v15zM19 27V18h4v9z" fill="currentColor" /><path d="M24.500 25.500h1.500v1.500h-1.500zM27.500 25.500H29v1.500h-1.500z" fill="currentColor" opacity=".6" /></svg>
+          Amortização imobiliária
+        </a>
+        <nav id="nav" aria-label="Principal"></nav>
+        <button id="tema" type="button" class="link"></button>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <noscript>Este simulador precisa de JavaScript para funcionar.</noscript>
+    </main>
+    <footer class="pe">
+      <p>Simulação para estudo, sem valor de proposta. Os cálculos rodam no seu navegador e nada é enviado. <a href="#/metodologia">Como o cálculo é feito</a></p>
+    </footer>
+    <div id="avisos" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
