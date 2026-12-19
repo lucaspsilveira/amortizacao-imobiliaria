@@ -37,20 +37,29 @@ function navegar(): void {
 const CHAVE_TEMA = 'simulador-amortizacao:tema';
 const escuroDoSistema = matchMedia('(prefers-color-scheme: dark)');
 const botaoTema = document.getElementById('tema') as HTMLButtonElement;
+const iconeLua = document.getElementById('icone-lua')!;
+const iconeSol = document.getElementById('icone-sol')!;
 const escuro = () => {
   const t = document.documentElement.dataset.theme;
   return t ? t === 'dark' : escuroDoSistema.matches;
 };
-const rotularTema = () => { botaoTema.textContent = escuro() ? 'Tema claro' : 'Tema escuro'; };
+function atualizarBotaoTema(): void {
+  const temaEscuro = escuro();
+  const rotulo = temaEscuro ? 'Ativar tema claro' : 'Ativar tema escuro';
+  iconeLua.toggleAttribute('hidden', temaEscuro);
+  iconeSol.toggleAttribute('hidden', !temaEscuro);
+  botaoTema.setAttribute('aria-label', rotulo);
+  botaoTema.title = rotulo;
+}
 botaoTema.addEventListener('click', () => {
   const novo = escuro() ? 'light' : 'dark';
   document.documentElement.dataset.theme = novo;
   try { localStorage.setItem(CHAVE_TEMA, novo); } catch { /* sem armazenamento */ }
-  rotularTema();
+  atualizarBotaoTema();
   redesenharGraficos();
 });
-escuroDoSistema.addEventListener('change', () => { rotularTema(); redesenharGraficos(); });
-rotularTema();
+escuroDoSistema.addEventListener('change', () => { atualizarBotaoTema(); redesenharGraficos(); });
+atualizarBotaoTema();
 
 // Fecha menus ao clicar fora ou apertar Esc.
 const menusAbertos = () => document.querySelectorAll<HTMLDetailsElement>('details.menu[open]');

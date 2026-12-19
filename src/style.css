@@ -126,6 +126,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 #nav a { padding: 6px 11px; border-radius: 6px; color: var(--tinta-2); text-decoration: none; white-space: nowrap; }
 #nav a:hover { color: var(--tinta); background: var(--recuo); }
 #nav a[aria-current] { color: var(--tinta); background: var(--recuo); font-weight: 600; }
+#tema { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--link); }
+#tema:hover { background: var(--recuo); }
+#tema svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 main { flex: 1; width: 100%; max-width: 1480px; margin: 0 auto; padding: 20px 24px 48px; }
 .pe { border-top: 1px solid var(--linha); color: var(--tinta-2); font-size: 0.875rem; }
 .pe p { max-width: 1480px; margin: 0 auto; padding: 16px 24px; }
