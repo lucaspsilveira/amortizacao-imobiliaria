@@ -33,7 +33,8 @@ TypeScript estrito, Vite, sem framework de interface. Dependências de execuçã
 | `src/data/` | `bcb-api` (chamadas), `bcb` (cache e cópia local), `indices.json` (gerado) |
 | `src/ui/` | Páginas, formulário, tabela, gráficos e ajudantes (`dom`, `campos`, `fmt`) |
 | `src/export/pdf.ts` | PDF, carregado só ao exportar |
-| `src/main.ts` | Rotas por hash (`#/`, `#/correcao`, `#/juros`, `#/conversor`, `#/metodologia`) e tema |
+| `src/main.ts` | Navegação sem recarregar (History API), ferramenta de cada página e tema |
+| `seo/` | Uma página HTML por seção: títulos, descrições, textos fixos, sitemap e o plugin do Vite |
 | `tests/` | Testes do cálculo, dos planos, da correção e dos arquivos |
 | `docs/` | `REQUISITOS.md` e `MELHORIAS-FUTURAS.md` |
 
@@ -62,13 +63,14 @@ Sistemas: só SAC e Price. Ideias novas vão para `docs/MELHORIAS-FUTURAS.md`, a
 
 - **Campo novo em `Simulacao`:** leia-o também em `lerSimulacao` (`src/storage/file.ts`), com valor padrão. O leitor monta o objeto campo a campo, então o que faltar ali se perde ao recarregar a página ou importar.
 - **Compatibilidade:** arquivos exportados e dados já salvos no navegador precisam continuar abrindo. Mudança incompatível exige nova `VERSAO` e conversão. A importação nunca sobrescreve o que já existe.
-- **DOM:** crie elementos com `h()` de `src/ui/dom.ts`. Não use `innerHTML`; textos vêm de arquivos importados.
+- **DOM:** crie elementos com `h()` de `src/ui/dom.ts`. Não use `innerHTML` com dados (textos vêm de arquivos importados); a única exceção são os textos fixos de `seo/paginas.ts` na troca de página.
 - **Números:** entrada e saída em formato brasileiro, pelas funções de `src/ui/fmt.ts`.
 - **Percentuais:** `src/core/rates.ts` usa percentual (12 = 12%); `EntradaMotor` usa fração (0,01 = 1%).
 - **Cores:** vêm das variáveis CSS de `src/style.css`, com versão clara e escura. Cada grandeza mantém sempre a mesma cor nos gráficos.
 - **`src/data/bcb-api.ts`:** sem importações, porque o script de índices o executa direto no Node. Séries: TR 7811, IPCA 433, poupança 7828, Selic 432 (até 10 anos por consulta).
 - **`src/data/indices.json`:** gerado por `npm run indices`; não edite à mão.
-- **Publicação:** `base: './'` e rotas por hash deixam o site funcionar em qualquer subpasta. Não use caminhos absolutos.
+- **Páginas:** `index.html` é o molde. Nova seção, título, descrição ou texto fixo vão em `seo/paginas.ts`; o menu também sai dali. A metodologia é só HTML. No primeiro acesso o HTML vem pronto; nos cliques, `main.ts` redesenha com `corpo()` de `seo/gerar.ts`. Os exemplos numéricos desses textos vêm do motor: confira-os se o cálculo mudar.
+- **Publicação:** `base: './'` deixa o site funcionar em qualquer subpasta. Links internos são relativos e começam com `./`. Só canônico, Open Graph e sitemap usam o endereço completo (`SITE`, em `seo/paginas.ts`).
 
 ## Publicação e Git
 

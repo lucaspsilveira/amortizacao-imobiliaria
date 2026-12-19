@@ -1,3 +1,4 @@
+@import '@fontsource-variable/archivo/wght.css';
 :root {
   color-scheme: light;
   --fundo: #f1f4f3;
@@ -321,6 +322,10 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 .rolagem-y { max-height: 320px; overflow: auto; margin-top: 10px; }
 .texto { gap: 10px; }
 .texto h2 { margin-top: 14px; }
+.texto h3 { margin: 8px 0 0; font-size: 1rem; }
+/* A ferramenta ocupa a primeira tela, para o texto não pular quando ela é desenhada. */
+#app:not(:empty) { min-height: 100vh; }
+.explicacao { margin: 40px auto 0; }
 .texto ul { display: grid; gap: 6px; padding-left: 20px; }
 .formula { padding: 8px 12px; border-radius: 6px; background: var(--cartao); border: 1px solid var(--linha); font-family: ui-monospace, Consolas, monospace; font-size: 0.875rem; overflow-x: auto; }
 

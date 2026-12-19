@@ -157,34 +157,3 @@ export function paginaConversor(): Pagina {
       saida));
   return { raiz, iniciar() {} };
 }
-
-export function paginaMetodologia(): Pagina {
-  const f = (t: string) => h('p', { class: 'formula' }, t);
-  const raiz = h('article', { class: 'pagina estreita texto' },
-    cabecalho('Como o cálculo é feito', 'As regras abaixo valem para cada mês do contrato, nesta ordem.'),
-    h('h2', null, '1. Correção do saldo'),
-    h('p', null, 'O índice (TR, IPCA ou outro) aumenta a dívida antes dos juros. A correção anual informada vira mensal por juros compostos, com seis casas decimais.'),
-    f('dívida corrigida = saldo × (1 + correção)'),
-    h('h2', null, '2. Juros'),
-    h('p', null, 'A taxa anual é tratada como efetiva e convertida para mensal.'),
-    f('taxa mensal = (1 + taxa anual)^(1/12) − 1'), f('juros = dívida corrigida × taxa mensal'),
-    h('h2', null, '3. Amortização e parcela'),
-    h('p', null, 'No SAC, a amortização é a dívida dividida pelas parcelas que faltam. Na Price, a prestação é recalculada para quitar a dívida no prazo restante e a amortização é o que sobra depois dos juros.'),
-    f('SAC: amortização = dívida corrigida ÷ parcelas restantes'),
-    f('Price: prestação = dívida × i ÷ (1 − (1 + i)^−n)'), f('parcela = juros + amortização + taxas e seguros'),
-    h('h2', null, '4. Amortização extra'),
-    h('p', null, 'Entra logo após o pagamento da parcela do mês, e o contrato é recalculado na hora.'),
-    h('ul', null,
-      h('li', null, h('strong', null, 'Reduzir parcela: '), 'o número de parcelas continua igual e as próximas ficam menores.'),
-      h('li', null, h('strong', null, 'Reduzir prazo: '), 'o novo prazo é o número inteiro de parcelas que deixa a próxima prestação o mais perto possível da que seria cobrada sem a amortização extra. Como o prazo é inteiro, a prestação pode variar um pouco a cada recálculo.')),
-    h('h2', null, 'O que é a economia'),
-    h('p', null, 'É a diferença entre o total pago sem amortização extra e o total pago com ela, já contando o dinheiro das amortizações. Ela não considera quanto esse dinheiro renderia se fosse investido.'),
-    h('h2', null, 'Limites'),
-    h('ul', null,
-      h('li', null, 'Bancos podem usar taxa nominal, contar dias corridos ou arredondar de outra forma. Diferenças pequenas em relação ao boleto são esperadas.'),
-      h('li', null, 'A correção futura é uma estimativa: ninguém sabe qual será a TR ou o IPCA dos próximos anos.'),
-      h('li', null, 'Seguros entram como valor fixo. No contrato real, o MIP acompanha o saldo e a idade.')),
-    h('h2', null, 'Seus dados'),
-    h('p', null, 'As simulações ficam só neste navegador. Nada é enviado a servidores. Para levar a outro aparelho, use Exportar e depois Importar.'));
-  return { raiz, iniciar() {} };
-}

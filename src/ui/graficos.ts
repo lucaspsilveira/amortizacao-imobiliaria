@@ -132,8 +132,8 @@ export class Grafico {
 }
 
 const vivos = new Set<Grafico>();
-export const redesenharGraficos = () => vivos.forEach((g) => g.redesenhar());
 export const destruirGraficos = () => [...vivos].forEach((g) => g.destruir());
+export const redesenharGraficos = () => vivos.forEach((g) => g.redesenhar());
 
 /** Desenha fora da tela e devolve um PNG, para o PDF. */
 export function imagemDoGrafico(d: DadosGrafico, cor: Paleta, largura: number, altura: number): string {
