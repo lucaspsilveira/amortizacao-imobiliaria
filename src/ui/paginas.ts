@@ -1,6 +1,7 @@
 import { acumular, anualParaMensal, mensalParaAnual } from '../core/rates';
 import { acumulado12, serie, taxasBancos, type Fonte } from '../data/bcb';
 import { BANCOS, MODALIDADES, type NomeSerie, type Serie } from '../data/bcb-api';
+import { calculadoraCorrecao } from './calculadora';
 import { campoNumero, campoSelecao, segmentos } from './campos';
 import { h, trocar } from './dom';
 import { mesCurto, num, pct } from './fmt';
@@ -65,20 +66,25 @@ export function paginaCorrecao(): Pagina {
       try {
         const [f, a] = await Promise.all([serie(c), acumulado12(c)]);
         const ult = f.dados[f.dados.length - 1]!;
-        return h('div', { class: 'quadro' }, h('p', { class: 'quadro-rotulo' }, `${t}, ${mesCurto(ult[0])}`), h('p', { class: 'quadro-valor' }, pct(ult[1], 4)),
-          h('p', { class: 'nota' }, `${pct(a.valor)} em 12 meses`));
+        const numero = (rotulo: string, valor: string, periodo: string) => h('div', null,
+          h('p', { class: 'nota' }, rotulo), h('p', { class: 'quadro-valor' }, valor), h('p', { class: 'nota' }, periodo));
+        return h('div', { class: 'quadro' }, h('h2', { class: 'quadro-rotulo' }, t), h('div', { class: 'quadro-numeros' },
+          numero('No mês', pct(ult[1], 4), mesCurto(ult[0])),
+          numero('Acumulado em 12 meses', pct(a.valor), `${mesCurto(a.de)} a ${mesCurto(a.ate)}`)));
       } catch { return h('div', { class: 'quadro' }, h('p', { class: 'quadro-rotulo' }, t), h('p', { class: 'nota' }, 'Indisponível')); }
     }));
     trocar(quadros, partes);
   };
+  const calculadora = calculadoraCorrecao();
   const raiz = h('div', { class: 'pagina' },
     cabecalho('Correção monetária', 'TR, IPCA e poupança corrigem o saldo devedor da maioria dos contratos. Quanto maior o índice, mais a dívida cresce antes de cada parcela.'),
     quadros,
+    calculadora.raiz,
     h('div', { class: 'filtros' },
       segmentos({ rotulo: 'Período', rotuloVisivel: false, valor: janela, opcoes: JANELAS, aoMudar: (v) => { janela = v; void carregar(); } }),
       segmentos({ rotulo: 'Índice', rotuloVisivel: false, valor: atual, opcoes: nomes, aoMudar: (v) => { atual = v; void carregar(); } })),
     area);
-  return { raiz, iniciar() { trocar(area, h('p', { class: 'nota' }, 'Carregando do Banco Central…')); void carregarQuadros(); void carregar(); } };
+  return { raiz, iniciar() { trocar(area, h('p', { class: 'nota' }, 'Carregando do Banco Central…')); void carregarQuadros(); void carregar(); calculadora.iniciar(); } };
 }
 
 const CORES_BANCOS = ['--principal', '--juros', '--correcao', '--serie-4', '--serie-5'];

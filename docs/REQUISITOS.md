@@ -20,6 +20,7 @@ Simular financiamentos imobiliários brasileiros e medir o efeito de amortizaç�
 2. Programar amortizações: mensal, anual, a cada N meses, única ou em parcelas específicas, com início e fim, para reduzir prazo ou parcela.
 3. Mudar o valor extra de um mês direto na tabela. O ajuste substitui os planos naquele mês; planos no mesmo mês se somam.
 4. Aplicar correção anual (TR, IPCA, poupança ou outro) ou mensal por faixa de parcelas, com busca do acumulado de 12 meses.
+   - Corrigir um valor avulso entre dois meses por IPCA, TR, poupança ou taxa própria (página Correção monetária).
 5. Somar taxas e seguros fixos por faixa de parcelas.
 6. Mostrar economia, prazo eliminado, resumo sem e com extra, comparação entre SAC e Price e gráficos.
 7. Mostrar a tabela mensal e anual, com escolha de colunas.
