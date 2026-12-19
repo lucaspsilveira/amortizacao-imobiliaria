@@ -38,7 +38,8 @@ export class PainelResultado {
   readonly raiz = h('div', { class: 'resultado' });
   private manchete = h('section', { class: 'manchete', 'aria-label': 'Resultado' });
   private resumo = h('section', { class: 'cartao', 'aria-labelledby': 'tit-resumo' });
-  private comparativo = h('section', { class: 'cartao', 'aria-labelledby': 'tit-comp' });
+  // Recolhido por padrão; o elemento é o mesmo a cada recálculo, então continua aberto se o usuário abriu.
+  private comparativo = h('details', { class: 'cartao recolhivel' });
   private composicao = h('section', { class: 'cartao', 'aria-labelledby': 'tit-total' });
   private gSaldo = new Grafico();
   private gParcela = new Grafico();
@@ -122,7 +123,7 @@ export class PainelResultado {
     const menor = Math.min(...totais), maior = Math.max(...totais);
     const colunas = ['Cenário', 'Total pago', 'Juros', 'Parcelas', 'Primeira', 'Última', ...(a.temExtra ? ['Economia'] : [])];
     trocar(this.comparativo,
-      h('h2', { id: 'tit-comp' }, 'SAC ou Price?'),
+      h('summary', null, h('h2', null, 'SAC ou Price?'), h('span', { class: 'nota' }, 'Comparar os dois sistemas')),
       h('p', { class: 'nota' }, a.temExtra
         ? 'O mesmo contrato e as mesmas amortizações extras em cada combinação. A economia é contra o mesmo sistema sem extra.'
         : 'O mesmo contrato nos dois sistemas.'),

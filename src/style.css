@@ -233,6 +233,11 @@ input[type='checkbox'] { width: 17px; height: 17px; margin: 0; accent-color: var
 .regua-datas { position: relative; display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.875rem; }
 .regua-fim { position: absolute; transform: translateX(-50%); font-weight: 650; white-space: nowrap; }
 
+.recolhivel > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; list-style: none; }
+.recolhivel > summary::-webkit-details-marker { display: none; }
+.recolhivel > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border: solid var(--tinta-2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.recolhivel[open] > summary { margin-bottom: 12px; }
+.recolhivel[open] > summary::after { transform: rotate(-135deg); }
 .cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
 .controles, .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .controles .menu > summary { min-height: 36px; padding: 4px 12px; font-size: 0.875rem; }
