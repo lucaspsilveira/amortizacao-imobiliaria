@@ -5,10 +5,11 @@ import { h, trocar } from './dom';
 import { brl, int, lerNumero, mesCurto, num, pct } from './fmt';
 
 type Coluna = 'divida' | 'correcao' | 'taxaCorrecao' | 'dividaCorrigida' | 'juros' | 'amortizacao' | 'taxas' | 'parcela' | 'extra' | 'saldo';
+// A ordem é a da tela: o que se consulta primeiro fica à esquerda, visível sem rolar.
 const COLUNAS: [Coluna, string][] = [
+  ['parcela', 'Parcela'], ['extra', 'Amortização extra'], ['saldo', 'Saldo devedor'],
+  ['juros', 'Juros'], ['amortizacao', 'Amortização'], ['taxas', 'Taxas/seguros'],
   ['divida', 'Dívida'], ['correcao', 'Correção'], ['taxaCorrecao', 'Taxa de correção'], ['dividaCorrigida', 'Dívida corrigida'],
-  ['juros', 'Juros'], ['amortizacao', 'Amortização'], ['taxas', 'Taxas/seguros'], ['parcela', 'Parcela'],
-  ['extra', 'Amortização extra'], ['saldo', 'Saldo devedor'],
 ];
 const CHAVE = 'simulador-amortizacao:colunas';
 const PADRAO: Coluna[] = ['divida', 'juros', 'amortizacao', 'parcela', 'extra', 'saldo'];
