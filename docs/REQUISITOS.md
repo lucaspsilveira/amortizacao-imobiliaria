@@ -32,6 +32,7 @@ Simular financiamentos imobiliários brasileiros e medir o efeito de amortizaç�
 
 - Funciona em qualquer subpasta do GitHub Pages.
 - Se o Banco Central não responder, usa uma cópia local e mostra a data dela.
+- Amortizar ou investir: mesmo gasto mensal nos dois caminhos, comparação no fim do contrato, rendimento anual fixo, imposto regressivo, isento ou alíquota informada.
 - Nenhum dado da simulação sai do navegador, a não ser que a pessoa o exporte ou compartilhe. No link, os dados vão depois do `#`, que não é enviado ao servidor.
 - Responsivo, com tema claro e escuro e uso por teclado.
 

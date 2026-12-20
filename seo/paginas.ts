@@ -31,6 +31,8 @@ export const PAGINAS: PaginaSeo[] = [
 <h2>Como funciona a amortização de um financiamento</h2>
 <p>Cada parcela tem duas partes principais: os juros, que remuneram o banco, e a amortização, que de fato diminui a dívida. Amortizar além da parcela reduz o saldo devedor, e os juros dos meses seguintes passam a ser cobrados sobre um valor menor.</p>
 <p>O simulador acima recalcula o contrato a cada amortização, mês a mês, com TR, IPCA ou a correção que você informar. As regras estão na página <a href="./metodologia/">Metodologia</a>.</p>
+<h2>Amortizar ou investir?</h2>
+<p>Com uma amortização extra programada, o resultado compara abater a dívida com aplicar o mesmo dinheiro. Os dois caminhos gastam o mesmo em cada mês: quem paga menos ao banco aplica a diferença. No fim do contrato, compara-se o que cada um juntou, já descontado o imposto de renda, e o rendimento em que os dois empatam. A conta não considera inflação, IOF nem mudanças no rendimento.</p>
 <h2>SAC ou Price?</h2>
 <p>No SAC a amortização é igual em todos os meses (sem correção monetária), e a parcela começa maior e vai caindo. Na Price a prestação é fixa (sem correção), começa menor, e a dívida diminui devagar nos primeiros anos.</p>
 <p>Exemplo com R$ 300.000, 12% ao ano e 360 meses, sem correção, seguros ou taxas:</p>

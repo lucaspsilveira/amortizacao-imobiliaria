@@ -28,7 +28,7 @@ TypeScript estrito, Vite, sem framework de interface. Dependências de execuçã
 
 | Caminho | Conteúdo |
 |---|---|
-| `src/core/` | Cálculo puro, sem DOM: `engine` (contrato), `plans` (amortizações programadas), `rates`, `compare`, `correcao` (valor avulso), `types`, `defaults` |
+| `src/core/` | Cálculo puro, sem DOM: `engine` (contrato), `plans` (amortizações programadas), `rates`, `compare`, `investir` (amortizar ou investir), `correcao` (valor avulso), `types`, `defaults` |
 | `src/storage/` | `file` (formato JSON, importar e validar), `library` (localStorage), `link` (compartilhamento pela URL) |
 | `src/data/` | `bcb-api` (chamadas), `bcb` (cache e cópia local), `indices.json` (gerado) |
 | `src/ui/` | Páginas, formulário, tabela, gráficos e ajudantes (`dom`, `campos`, `fmt`) |

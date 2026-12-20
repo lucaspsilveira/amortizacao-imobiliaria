@@ -32,6 +32,7 @@ export class PaginaSimulador {
 
   constructor(private bib: Biblioteca) {
     this.painel = new PainelResultado({
+      salvar: () => this.mudou(),
       ajustar: (k, a) => {
         if (a) this.s.ajustes[k] = a; else delete this.s.ajustes[k];
         this.mudou(true);

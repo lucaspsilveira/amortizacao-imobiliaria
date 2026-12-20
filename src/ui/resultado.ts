@@ -4,6 +4,7 @@ import { segmentos } from './campos';
 import { h, trocar } from './dom';
 import { anosEMeses, brl, int, mesCurto, mesLongo, pct, plural } from './fmt';
 import { Grafico } from './graficos';
+import { BlocoInvestimento } from './investimento';
 import { graficoComposicao, graficoParcelas, graficoSaldo } from './series';
 import { Tabela, type AcoesTabela } from './tabela';
 
@@ -40,6 +41,7 @@ export class PainelResultado {
   private resumo = h('section', { class: 'cartao', 'aria-labelledby': 'tit-resumo' });
   // Recolhido por padrão; o elemento é o mesmo a cada recálculo, então continua aberto se o usuário abriu.
   private comparativo = h('details', { class: 'cartao recolhivel' });
+  private investimento: BlocoInvestimento;
   private composicao = h('section', { class: 'cartao', 'aria-labelledby': 'tit-total' });
   private gSaldo = new Grafico();
   private gParcela = new Grafico();
@@ -49,11 +51,12 @@ export class PainelResultado {
   private tabela: Tabela;
   private dados: { s: Simulacao; a: Analise } | null = null;
 
-  constructor(acoes: AcoesTabela) {
+  constructor(acoes: AcoesTabela & { salvar(): void }) {
+    this.investimento = new BlocoInvestimento(() => acoes.salvar());
     this.tabela = new Tabela(acoes);
     const quadro = (titulo: string, g: Grafico, controle?: HTMLElement) =>
       h('section', { class: 'cartao' }, h('div', { class: 'cabeca' }, h('h2', null, titulo), controle), h('div', { class: 'tela' }, g.canvas));
-    trocar(this.raiz, this.manchete, this.resumo, this.comparativo, this.composicao,
+    trocar(this.raiz, this.manchete, this.resumo, this.comparativo, this.investimento.raiz, this.composicao,
       h('div', { class: 'dupla' }, quadro('Saldo devedor', this.gSaldo), quadro('Valor da parcela', this.gParcela)),
       quadro('Do que é feita cada parcela', this.gComp, this.controleComp), this.tabela.raiz);
   }
@@ -63,6 +66,7 @@ export class PainelResultado {
     this.desenharManchete(s, a);
     this.desenharResumo(s, a);
     this.desenharComparativo(s, a);
+    this.investimento.mostrar(s, a);
     this.desenharComposicao(a);
     this.gSaldo.mostrar(graficoSaldo(s, a));
     this.gParcela.mostrar(graficoParcelas(s, a));

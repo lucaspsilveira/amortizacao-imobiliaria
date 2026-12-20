@@ -16,7 +16,6 @@ Ideias deixadas de fora da primeira versão. A ordem dentro de cada grupo é uma
 
 ## Comparações
 
-- **Amortizar ou investir.** Comparar a economia com o rendimento líquido de aplicar o mesmo dinheiro, descontado o imposto de renda.
 - **Portabilidade.** Simular a troca de banco com taxa menor, incluindo os custos da transferência.
 - **Simulações salvas lado a lado.** Comparar duas ou mais simulações diferentes da biblioteca.
 - **Correção pelo histórico real.** Aplicar a TR ou o IPCA de cada mês passado em contratos já em andamento.

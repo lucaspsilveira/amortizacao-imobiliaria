@@ -252,6 +252,13 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 .resumo tbody th { font-weight: 450; }
 .resumo tbody tr:last-child > * { border-bottom: 0; }
 .resumo tbody + tbody tr:first-child th { border-top: 1px solid var(--linha); }
+/* No celular, as duas colunas de "amortizar ou investir" precisam aparecer juntas. */
+@media (max-width: 520px) {
+  .aplicacao { grid-template-columns: minmax(0, 1fr); }
+  .aplicacoes { font-size: 0.8125rem; }
+  .aplicacoes th, .aplicacoes td { padding-inline: 4px; }
+  .aplicacoes th:first-child { white-space: normal; }
+}
 .forte { font-weight: 650; }
 .dif { color: var(--tinta-2); }
 .comparativo .grupo th { padding-top: 14px; font-weight: 650; }

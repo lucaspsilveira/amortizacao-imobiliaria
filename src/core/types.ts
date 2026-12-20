@@ -49,6 +49,15 @@ export interface Correcao {
   faixas: FaixaCorrecao[];
 }
 
+/** Aplicação usada na comparação "amortizar ou investir". */
+export interface Investimento {
+  /** Rendimento em % ao ano, antes do imposto. */
+  taxa: number;
+  imposto: 'regressivo' | 'isento' | 'fixo';
+  /** % sobre o rendimento, usada quando imposto é "fixo". */
+  aliquota: number;
+}
+
 export interface Simulacao {
   id: string;
   nome: string;
@@ -68,6 +77,7 @@ export interface Simulacao {
   ajustes: Record<string, AjusteExtra>;
   taxas: RegraTaxa[];
   correcao: Correcao;
+  investimento: Investimento;
 }
 
 export interface ExtraDoMes {

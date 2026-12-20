@@ -112,6 +112,17 @@ function lerSimulacao(v: unknown, conferir: boolean): Simulacao {
     };
   }
 
+  let investimento = base.investimento;
+  if (ehObj(v.investimento)) {
+    const i = v.investimento;
+    investimento = {
+      taxa: positivo(i, 'taxa'),
+      imposto: um(i, 'imposto', ['regressivo', 'isento', 'fixo'] as const),
+      aliquota: positivo(i, 'aliquota'),
+    };
+    if (investimento.taxa > 100 || investimento.aliquota > 100) throw new Campo('há um dado da aplicação fora do limite');
+  }
+
   const s: Simulacao = {
     id: novoId(),
     nome: txt(v, 'nome', 'Simulação importada').trim().slice(0, 80) || 'Simulação importada',
@@ -126,7 +137,7 @@ function lerSimulacao(v: unknown, conferir: boolean): Simulacao {
     baseTaxa: um(v, 'baseTaxa', ['anual', 'mensal'] as const, 'anual'),
     parcelas: inteiro(v, 'parcelas'),
     planos: lista(v.planos).map(lerPlano),
-    ajustes, taxas, correcao,
+    ajustes, taxas, correcao, investimento,
   };
   const erro = conferir ? Object.values(validar(s))[0] : undefined;
   if (erro) throw new Campo(erro);

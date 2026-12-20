@@ -23,5 +23,6 @@ export function novaSimulacao(nome = 'Minha simulação'): Simulacao {
     inicio: mesAtual(), sistema: 'SAC', taxa: 12, baseTaxa: 'anual', parcelas: 360,
     planos: [novoPlano()], ajustes: {}, taxas: [],
     correcao: { tipo: 'nenhuma', indice: 'TR', anual: 0, faixas: [] },
+    investimento: { taxa: 10, imposto: 'regressivo', aliquota: 15 },
   };
 }
