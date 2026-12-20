@@ -139,6 +139,6 @@ export const PAGINAS: PaginaSeo[] = [
 <li>Seguros entram como valor fixo. No contrato real, o MIP acompanha o saldo e a idade.</li>
 </ul>
 <h2>Seus dados</h2>
-<p>As simulações ficam só neste navegador. Nada é enviado a servidores. Para levar a outro aparelho, use Exportar e depois Importar.</p>`,
+<p>As simulações ficam só neste navegador. Nada é enviado a servidores. Para levar a outro aparelho, use Exportar e depois Importar. Para mostrar a alguém, use Compartilhar: o link leva os dados da simulação dentro dele, e quem o tiver consegue vê-los.</p>`,
   },
 ];

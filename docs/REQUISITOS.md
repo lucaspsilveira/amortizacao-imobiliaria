@@ -12,7 +12,7 @@ Simular financiamentos imobiliários brasileiros e medir o efeito de amortizaç�
 | Sistemas | SAC e Price |
 | Recursos além da referência | Registrados em [MELHORIAS-FUTURAS.md](MELHORIAS-FUTURAS.md) |
 | Tecnologia | Vite + TypeScript, sem framework e sem servidor |
-| Dados do usuário | Ficam no navegador; levados a outro aparelho por arquivo JSON |
+| Dados do usuário | Ficam no navegador; levados a outro aparelho por arquivo JSON ou por link |
 
 ## Funcionais
 
@@ -32,7 +32,7 @@ Simular financiamentos imobiliários brasileiros e medir o efeito de amortizaç�
 
 - Funciona em qualquer subpasta do GitHub Pages.
 - Se o Banco Central não responder, usa uma cópia local e mostra a data dela.
-- Nenhum dado da simulação sai do navegador.
+- Nenhum dado da simulação sai do navegador, a não ser que a pessoa o exporte ou compartilhe. No link, os dados vão depois do `#`, que não é enviado ao servidor.
 - Responsivo, com tema claro e escuro e uso por teclado.
 
 ## Casos de referência

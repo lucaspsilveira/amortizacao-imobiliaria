@@ -34,7 +34,7 @@ O nome do repositório pode ser qualquer um: os caminhos do site são relativos.
 | Pasta | Conteúdo |
 |---|---|
 | `src/core` | Cálculo, sem dependência de tela |
-| `src/storage` | Salvamento no navegador e arquivos JSON |
+| `src/storage` | Salvamento no navegador, arquivos JSON e link de compartilhamento |
 | `src/data` | Banco Central e cópia local |
 | `src/ui` | Páginas, formulário, gráficos e tabela |
 | `src/export` | PDF |

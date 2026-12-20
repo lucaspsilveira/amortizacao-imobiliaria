@@ -15,7 +15,7 @@ const raizDoSite = new URL(inicial ? '../' : './', location.href);
 // Links relativos passariam a apontar para outro lugar quando o endereço mudasse.
 for (const el of document.querySelectorAll<HTMLAnchorElement | HTMLLinkElement>('a[href^="."], link[rel="icon"]')) el.href = el.href;
 
-type Pagina = { raiz: HTMLElement; iniciar(): void; encerrar?(): void };
+type Pagina = { raiz: HTMLElement; iniciar(): void; encerrar?(): void; abrirLink?(): Promise<void> };
 let biblioteca: Biblioteca | null = null;
 // A metodologia não está aqui: ela é só texto, já presente no HTML.
 const FERRAMENTAS: Record<string, () => Pagina> = {
@@ -80,6 +80,9 @@ window.addEventListener('popstate', () => {
   const p = paginaDoCaminho(location.pathname, raizDoSite.pathname);
   if (p && p.rota !== atual) mostrar(p);
 });
+
+// Link de compartilhamento colado em uma aba que já está no simulador.
+window.addEventListener('hashchange', () => void pagina?.abrirLink?.());
 
 // Endereços antigos, como "#/correcao".
 const antiga = /^#\/([a-z]*)$/.exec(location.hash)?.[1];

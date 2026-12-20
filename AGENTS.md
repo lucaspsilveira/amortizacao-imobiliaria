@@ -29,7 +29,7 @@ TypeScript estrito, Vite, sem framework de interface. Dependências de execuçã
 | Caminho | Conteúdo |
 |---|---|
 | `src/core/` | Cálculo puro, sem DOM: `engine` (contrato), `plans` (amortizações programadas), `rates`, `compare`, `correcao` (valor avulso), `types`, `defaults` |
-| `src/storage/` | `file` (formato JSON, importar e validar), `library` (localStorage) |
+| `src/storage/` | `file` (formato JSON, importar e validar), `library` (localStorage), `link` (compartilhamento pela URL) |
 | `src/data/` | `bcb-api` (chamadas), `bcb` (cache e cópia local), `indices.json` (gerado) |
 | `src/ui/` | Páginas, formulário, tabela, gráficos e ajudantes (`dom`, `campos`, `fmt`) |
 | `src/export/pdf.ts` | PDF, carregado só ao exportar |
@@ -62,7 +62,7 @@ Sistemas: só SAC e Price. Ideias novas vão para `docs/MELHORIAS-FUTURAS.md`, a
 ## Cuidados no código
 
 - **Campo novo em `Simulacao`:** leia-o também em `lerSimulacao` (`src/storage/file.ts`), com valor padrão. O leitor monta o objeto campo a campo, então o que faltar ali se perde ao recarregar a página ou importar.
-- **Compatibilidade:** arquivos exportados e dados já salvos no navegador precisam continuar abrindo. Mudança incompatível exige nova `VERSAO` e conversão. A importação nunca sobrescreve o que já existe.
+- **Compatibilidade:** arquivos exportados, links compartilhados e dados já salvos no navegador precisam continuar abrindo. Mudança incompatível exige nova `VERSAO` e conversão. A importação nunca sobrescreve o que já existe.
 - **DOM:** crie elementos com `h()` de `src/ui/dom.ts`. Não use `innerHTML` com dados (textos vêm de arquivos importados); a única exceção são os textos fixos de `seo/paginas.ts` na troca de página.
 - **Números:** entrada e saída em formato brasileiro, pelas funções de `src/ui/fmt.ts`.
 - **Percentuais:** `src/core/rates.ts` usa percentual (12 = 12%); `EntradaMotor` usa fração (0,01 = 1%).

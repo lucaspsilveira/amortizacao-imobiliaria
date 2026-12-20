@@ -6,6 +6,7 @@ import type { PlanoExtra, Simulacao } from '../core/types';
 import { acumulado12 } from '../data/bcb';
 import { ler, serializar } from '../storage/file';
 import type { Biblioteca } from '../storage/library';
+import { ehLink, gerarLink, lerLink } from '../storage/link';
 import { campoNumero, campoSelecao, campoTexto, segmentos, selecao, type Campo } from './campos';
 import { avisar, baixar, h, nomeArquivo, trocar } from './dom';
 import { anosEMeses, brl, mesCurto, pct, plural } from './fmt';
@@ -26,6 +27,8 @@ export class PaginaSimulador {
   private notas: (() => void)[] = [];
   private espera = 0;
   private analise: Analise | null = null;
+  /** Link pronto antes do clique: copiar e compartilhar só valem logo após o toque. */
+  private link: Promise<string | null> | string | null = null;
 
   constructor(private bib: Biblioteca) {
     this.painel = new PainelResultado({
@@ -47,7 +50,24 @@ export class PaginaSimulador {
   private get s(): Simulacao { return this.bib.atual; }
 
   /** Chamar só depois de inserir no documento: os gráficos medem o próprio tamanho. */
-  iniciar(): void { this.recarregar(); }
+  iniciar(): void {
+    this.recarregar();
+    void this.abrirLink();
+  }
+
+  /** Abre a simulação que veio no endereço, se houver. */
+  async abrirLink(): Promise<void> {
+    const hash = location.hash;
+    if (!ehLink(hash)) return;
+    // Limpa antes de ler: recarregar a página não deve repetir a abertura.
+    history.replaceState(null, '', location.pathname + location.search);
+    const r = await lerLink(hash);
+    if (!r.ok) return avisar(r.erro, undefined, true);
+    this.encerrar();
+    const nova = this.bib.receber(r.simulacoes[0]!);
+    this.recarregar();
+    avisar(nova ? 'Simulação recebida por link e adicionada às suas.' : 'Você já tinha essa simulação. Ela foi aberta.');
+  }
 
   /** Grava alterações que ainda aguardam o intervalo de digitação. */
   encerrar(): void {
@@ -61,6 +81,7 @@ export class PaginaSimulador {
 
   private mudou(agora = false): void {
     this.s.atualizadaEm = new Date().toISOString();
+    this.link = null;
     this.notas.forEach((f) => f());
     clearTimeout(this.espera);
     const fazer = () => {
@@ -80,6 +101,7 @@ export class PaginaSimulador {
     this.campos.entrada?.erro(erros.entrada);
     this.erros.hidden = lista.length === 0;
     this.painel.raiz.hidden = lista.length > 0;
+    this.link = null;
     if (lista.length) {
       this.analise = null;
       trocar(this.erros, h('p', null, 'Ajuste os dados do contrato para ver o resultado.'), h('ul', null, lista.map((e) => h('li', null, e))));
@@ -87,6 +109,7 @@ export class PaginaSimulador {
     }
     this.analise = analisar(this.s);
     this.painel.mostrar(this.s, this.analise);
+    this.prepararLink();
   }
 
   // ---------- Barra de simulações ----------
@@ -132,12 +155,58 @@ export class PaginaSimulador {
       menu('Exportar',
         item('Esta simulação', () => this.exportar([s], s.nome)),
         item(`Todas (${this.bib.todas.length})`, () => this.exportar([...this.bib.todas], 'simulacoes'))),
+      h('button', { type: 'button', class: 'botao claro', onclick: () => void this.compartilhar() }, 'Compartilhar'),
       pdf, arquivo);
   }
 
   private exportar(itens: Simulacao[], nome: string): void {
     baixar(new Blob([serializar(itens)], { type: 'application/json' }), `${nomeArquivo(nome)}.json`);
     avisar('Arquivo exportado. Use “Importar” para abrir em outro navegador ou computador.');
+  }
+
+  private prepararLink(): void {
+    const pedido: Promise<string | null> = gerarLink(this.s).then(
+      (trecho) => location.origin + location.pathname + trecho,
+      (e) => { console.error(e); return null; });
+    this.link = pedido;
+    // Se os dados mudarem antes de ficar pronto, este link é descartado.
+    void pedido.then((url) => { if (this.link === pedido) this.link = url; });
+  }
+
+  private async compartilhar(): Promise<void> {
+    if (!this.analise) return avisar('Ajuste os dados do contrato antes de compartilhar.', undefined, true);
+    if (typeof this.link !== 'string') this.prepararLink();
+    const url = typeof this.link === 'string' ? this.link : await this.link;
+    if (!url) return avisar('Este navegador não consegue gerar o link. Use “Exportar” e envie o arquivo.', undefined, true);
+
+    const copiar = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const copiado = 'Link copiado. Quem receber vê o nome e todos os dados desta simulação.';
+    // A cópia começa antes: abrir o menu consome o toque.
+    const copia = copiar();
+    // No celular, abre também o menu de compartilhamento do aparelho.
+    let enviado = false;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title: this.s.nome, url });
+        enviado = true;
+      } catch {
+        // Menu fechado sem enviar, ou recusado pelo navegador: resta o link copiado.
+      }
+    }
+    if (await copia) return avisar(copiado);
+    if (enviado) return;
+    // Alguns navegadores só copiam logo após um clique: oferece um novo.
+    avisar('Link pronto.', { rotulo: 'Copiar', fazer: () => void copiar().then((ok) => {
+      if (ok) avisar(copiado);
+      else window.prompt('Copie o link:', url);
+    }) });
   }
 
   private async importar(f: File): Promise<void> {

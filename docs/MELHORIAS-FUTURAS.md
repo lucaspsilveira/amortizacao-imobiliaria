@@ -24,6 +24,5 @@ Ideias deixadas de fora da primeira versão. A ordem dentro de cada grupo é uma
 ## Exportação e uso
 
 - Planilha (CSV ou Excel) com todas as parcelas.
-- Link que abre a simulação pronta, com os dados no próprio endereço.
 - Uso sem internet (PWA).
 - Atualização automática da cópia local dos índices por GitHub Actions. Hoje é manual, com `npm run indices`.

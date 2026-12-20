@@ -11,6 +11,8 @@ export class Biblioteca {
   private idAtual = '';
   /** false quando o navegador bloqueia ou esgota o armazenamento local. */
   persistente = true;
+  /** true enquanto só existe o exemplo inicial de quem nunca salvou nada. */
+  private intocada = false;
 
   constructor() {
     let guardado: string | null = null;
@@ -30,6 +32,7 @@ export class Biblioteca {
       }
     }
     if (this.itens.length === 0) this.itens = [novaSimulacao()];
+    this.intocada = !guardado && this.persistente;
     const i = Number(atual);
     this.idAtual = (this.itens[Number.isInteger(i) ? i : 0] ?? this.itens[0]!).id;
   }
@@ -38,6 +41,7 @@ export class Biblioteca {
   get atual(): Simulacao { return this.itens.find((s) => s.id === this.idAtual) ?? this.itens[0]!; }
 
   gravar(): void {
+    this.intocada = false;
     try {
       localStorage.setItem(CHAVE, serializar(this.itens));
       localStorage.setItem(CHAVE_ATUAL, String(this.itens.indexOf(this.atual)));
@@ -91,10 +95,32 @@ export class Biblioteca {
     this.gravar();
   }
 
+  /**
+   * Abre uma simulação recebida por link. Se ela já está na biblioteca, só a
+   * seleciona (devolve false), para o mesmo link não criar cópias a cada visita.
+   */
+  receber(nova: Simulacao): boolean {
+    const igual = this.itens.find((s) => conteudo(s) === conteudo(nova));
+    if (igual) {
+      this.abrir(igual.id);
+      return false;
+    }
+    // Quem chega pela primeira vez não precisa ficar com o exemplo ao lado.
+    if (this.intocada) this.itens = [];
+    this.importar([nova]);
+    return true;
+  }
+
   private incluir(s: Simulacao): Simulacao {
     this.itens.push(s);
     this.idAtual = s.id;
     this.gravar();
     return s;
   }
+}
+
+/** Dados que definem a simulação, sem identificadores, datas e o "(2)" do nome. */
+function conteudo(s: Simulacao): string {
+  return JSON.stringify({ ...s, nome: s.nome.replace(/ \(\d+\)$/, '') },
+    (chave, v: unknown) => (['id', 'criadaEm', 'atualizadaEm'].includes(chave) ? undefined : v));
 }
